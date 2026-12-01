@@ -1,0 +1,6 @@
+﻿"planId","bomName","tasks","materialName","unit","qty","price"
+"Mã kế hoạch trong Kế hoạch & BOM","Tên BOM","Checklist, mỗi công việc một dòng","Tên phụ tùng hoặc dịch vụ","Đơn vị tính","Số lượng, dùng dấu chấm cho phần thập phân","Đơn giá dự kiến bằng số"
+"THAY_MA_KE_HOACH","BOM cấp 1","Thay nhớt
+Kiểm tra phanh","Nhớt động cơ","lít","2","80000"
+"THAY_MA_KE_HOACH","BOM cấp 1","Thay nhớt
+Kiểm tra phanh","Lọc nhớt","cái","1","120000"
