@@ -1,0 +1,1 @@
+window.SalesPriceTemplate={"companyName":"Công ty minh họa","companyAddress":"Địa chỉ mẫu","companyTaxCode":"","companyEmail":"","companyPhone":"","title":"BÁO GIÁ MẪU","recipientName":"Khách hàng mẫu","recipientAddress":"","vatPercent":8,"vatIncluded":"yes","rows":[],"paymentTerms":"Điều khoản minh họa"};
