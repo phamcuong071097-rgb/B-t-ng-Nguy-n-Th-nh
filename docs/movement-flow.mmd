@@ -1,0 +1,14 @@
+flowchart TD
+    S1["Kinh doanh: điều phối / phiếu giao hoàn thành"] --> SYNC["Đồng bộ theo source_key duy nhất"]
+    S2["Thiết bị: điều chuyển 2 chặng"] --> PAIR["Chọn A+C / B+C / A+A / B+B / C+C"]
+    PAIR --> SPLIT["Tạo 2 dòng liên kết cùng hành trình; mỗi chặng 1 nhóm"]
+    SPLIT --> DRAFT
+    SYNC --> DRAFT
+    DRAFT --> PICK["Chọn loại lệnh và nhóm hợp lệ của từng chặng"]
+    PICK --> LOOKUP["A–E: tra nhóm và mã được gán cho xe theo ngày hiệu lực"]
+    LOOKUP --> VALID["Kiểm tra tài xế, km, thời gian, hiệu lực, overlap, quyền"]
+    VALID -->|Sai / thiếu| DRAFT
+    VALID -->|Đủ| CONFIRM["Xác nhận, lưu snapshot mã / giá trị / công thức"]
+    CONFIRM --> PAY["Nhân sự: tổng hợp tài xế và kỳ theo ngày đi UTC+7"]
+    PAY --> LOCK["Chốt trạm / kỳ, khóa các chặng"]
+    LOCK --> ADJ["Sai sau chốt: lập điều chỉnh; người khác có quyền duyệt"]

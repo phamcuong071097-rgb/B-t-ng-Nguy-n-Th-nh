@@ -1,0 +1,4 @@
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#020617}#screen-login{overflow:auto}#setup[hidden]{display:none}
+html,body,button,input,select,textarea,h1,h2,p,span{font-family:Arial,Helvetica,sans-serif!important}
+#screen-login input,#screen-login button{line-height:1.4}#screen-login h1,#screen-login h2,#screen-login p{overflow-wrap:break-word}
+@media(max-height:740px){#screen-login>div{padding-top:20px;padding-bottom:20px}}

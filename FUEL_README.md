@@ -37,7 +37,7 @@ Admin có **Đặt lại chỉ số về 0** cho thiết bị đang chọn: vô 
 
 ## SQLite và tích hợp
 
-Mở file trực tiếp lưu trình duyệt. Chạy node maintenance_api.mjs để dùng SQLite chung với Bảo dưỡng; mở http://127.0.0.1:5001/demo.html. Máy chủ tự mở schema. Có thể chạy fuel_migrate.mjs để chuẩn bị riêng.
+Chạy `Chay-BTNT.cmd` hoặc `node backend/erp_api.mjs`, rồi mở `http://127.0.0.1:5001/index.html` và đăng nhập. Nhiên liệu dùng `database/erp.sqlite` chung với Bảo dưỡng. Có thể chạy `backend/fuel_migrate.mjs` để chuẩn bị schema riêng.
 
 API GET health/state/equipment và PUT state dưới /api/fuel. PUT có baseRevision, trả 409 khi cũ. Dirty/baseRevision nhiên liệu độc lập với Bảo dưỡng. Khi xung đột, giữ local và đối chiếu hai phía; thao tác hợp nhất Bảo dưỡng không xử lý thay Nhiên liệu.
 
@@ -52,14 +52,16 @@ node --test fuel_core.test.cjs fuel_api.test.mjs
 8 bài nhiên liệu trong review đạt. Bộ tổng hợp sau sửa có 24/24 bài đạt, workflow Bảo dưỡng đi qua FuelModule thật; xem [review](docs/equipment/REVIEW.md). Đã cập nhật mã và kiểm thử theo review.
 
 
-## Báo cáo km theo ngày Tracking.vn
+## Báo cáo km theo ngày Tracking.vn và ODO chuẩn
 
-Nhận Tổng Km (cả Km lỗi) từ Tracking.vn. Báo cáo GPS lưu trong readings với gpsIndex riêng, km=null, tracking.provider="tracking.vn". Không thay đổi odoCurrent/odoUpdatedAt, không tham gia tính tiêu hao theo đồng hồ thủ công và không bị xóa khi đặt lại đồng hồ thủ công. Bản ghi Tracking cũ có km cũng được loại khỏi luồng đồng hồ thủ công.
+Báo cáo lấy Tổng Km (cả Km lỗi). Từng dòng GPS lưu trong readings với gpsIndex, km=null, tracking.provider="tracking.vn"; báo cáo gốc và các mốc nhập tay vẫn được giữ riêng để đối chiếu.
 
-Cột Chỉ số GPS = mốc GPS gần nhất trước ngày báo cáo + Tổng Km ngày. Lần đầu dùng mốc km thủ công gần nhất không sau ngày báo cáo, tiếp đến km hiện tại trong danh mục, cuối cùng 0. Lưu rõ nguồn mốc trong tracking.baselineSource/baselineKm. Ngày thiếu báo cáo không cộng thêm km. Không cộng lại bản ghi biển số/ngày; báo cáo đổi số hoặc bổ sung ngày trước một mốc GPS đã có phải đối chiếu. Biển số không khớp và thiết bị đo giờ vẫn cần đối chiếu.
+ODO danh mục dùng chung với Bảo dưỡng: mốc thủ công hợp lệ gần nhất + tổng km Tracking của các ngày sau ngày chốt mốc. Nhập thủ công (hoặc CSV) đặt lại mốc chuẩn, kể cả số thấp hơn ODO đang có. Ngày ghi mốc thủ công chốt theo số người dùng nhập, không cộng GPS cùng ngày; GPS các ngày tiếp theo tiếp tục cộng bình thường. Có thể nhập mốc quá khứ: các ngày Tracking sau mốc sẽ được cộng để ra ODO hiện tại. Đặt về 0 tạo mốc chuẩn 0 và giữ lịch sử GPS.
 
-Trong Nhiên liệu → Xem báo cáo Tracking đã nhận, hiển thị Tổng km ngày, Chỉ số GPS và Km hiện tại (thủ công). Nhập file HTML .xls từ Ghi chỉ số vẫn xem trước rồi xác nhận; dùng cùng quy tắc GPS tách riêng. Các cột GPS gốc và km lỗi giữ trong nguồn báo cáo, tổng km gồm lỗi là giá trị dùng để cộng.
+Khi chưa có mốc thủ công, dùng mốc ban đầu đã lưu kèm dòng GPS đầu tiên; nếu chưa có dữ liệu dùng km hiện tại hoặc 0. Không dùng lại ODO đã cộng GPS làm mốc mỗi lần nhận báo cáo. Ngày thiếu không cộng thêm km. Nhận lại cùng biển số/ngày không cộng trùng; tổng km khác hoặc bổ sung ngày trước mốc GPS đã có vẫn cần đối chiếu. Biển số không khớp và thiết bị đo giờ cần đối chiếu, không lấy giờ GPS làm giờ động cơ.
 
-Lịch Windows BTNT-Tracking-Daily chạy 06:00 giờ Việt Nam, lấy ngày hôm trước, có chạy bù khi mở máy muộn. Cần Windows đang đăng nhập và có Internet; có thể đóng Codex/Chrome. Tài khoản được Windows mã hóa trong .tracking-private. Đã kiểm tra đăng nhập, lấy đủ 101 dòng ngày 30/11/2026 và chạy thử Task Scheduler thành công ngày 01/12/2026. Lịch Codex cũ đã tạm dừng.
+Nhiên liệu → Xem báo cáo Tracking đã nhận có Tổng km ngày, Chỉ số GPS và ODO hiện tại. Các phép tính tiêu hao theo lịch sử mốc thủ công vẫn tách khỏi dòng GPS gốc.
 
-Worker phát hành tracking_inbox.json và tracking_inbox.js sau khi đối chiếu tổng và đủ trang. Demo kiểm tra hộp nhận khi mở và mỗi 5 phút trong phiên Admin. Chỉ số GPS tự lưu, km thủ công giữ nguyên. Khôi phục toàn module đang chờ sẽ tạm dừng nhận báo cáo. Xem docs/TRACKING_STANDALONE.md để thiết lập.
+Lịch Windows BTNT-Tracking-Daily chạy 06:00 giờ Việt Nam, lấy ngày hôm trước, có chạy bù khi mở máy muộn. Cần Windows đang đăng nhập và có Internet; có thể đóng Codex/Chrome. Tài khoản được Windows mã hóa trong .tracking-private. Đã kiểm tra báo cáo 101 dòng ngày 30/11/2026 và Task Scheduler thành công ngày 01/12/2026. Lịch Codex cũ đã tạm dừng.
+
+Worker phát hành tracking_inbox.json/js sau khi đối chiếu đủ trang và tổng km. Demo nhận khi mở và mỗi 5 phút trong phiên Admin. Khôi phục toàn module đang chờ sẽ tạm dừng nhận. Xem docs/TRACKING_STANDALONE.md.

@@ -1,0 +1,20 @@
+// Disposable private database copy, random test password provided only in the environment.
+if(process.env.BTNT_INDEX_TEST!=='1'||!process.env.BTNT_TEST_PASSWORD||!process.env.BTNT_TEST_DB)throw Error('Private test fixture only.');
+import {createServer} from 'node:http';
+import {openAuthStore} from './auth.mjs';
+import {openMaintenanceStore} from './maintenance_store.mjs';
+import {openFuelStore} from './fuel_store.mjs';
+import {openMovementStore} from './movement_store.mjs';
+import {openSharedStore} from './shared_store.mjs';
+import {createErpHandler} from './erp_api.mjs';
+import {loadBootstrap} from './bootstrap.mjs';
+import {ADMIN} from './security.mjs';
+import {resolve} from 'node:path';
+const filename=resolve(process.env.BTNT_TEST_DB),backupRoot=resolve('backups');
+if(!filename.startsWith(backupRoot+'\\')&&!filename.startsWith(backupRoot+'/'))throw Error('Fixture DB must be an isolated backup copy.');
+const auth=openAuthStore(':memory:');for(const username of ['index-test-a','index-test-b'])await auth.createUser({username,role:ADMIN,stationScope:'ALL',password:process.env.BTNT_TEST_PASSWORD});
+const store=openMaintenanceStore(filename),fuel=openFuelStore(filename),shared=openSharedStore(filename),bootstrap=loadBootstrap('database/bootstrap.cjs');
+const movements=openMovementStore(filename);
+const server=createServer(createErpHandler(store,undefined,fuel,auth,{bootstrap,sharedStore:shared,movementStore:movements,recoveryFile:resolve('database/recovered_browser_storage.json'),allowedHosts:['127.0.0.1:5020'],trackingInbox:{provider:'tracking.vn',reports:[]}}));
+server.listen(5020,'127.0.0.1',()=>console.log('Private index fixture ready'));
+process.on('SIGINT',()=>server.close(()=>{movements.close();shared.close();store.close();fuel.close();auth.close()}));

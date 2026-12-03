@@ -45,8 +45,15 @@ Lịch sử mở theo thiết bị, tách bảo dưỡng/sửa chữa và lọc 
 
 ## Lưu trữ và kiểm tra
 
-Chạy node maintenance_api.mjs rồi mở http://127.0.0.1:5001/demo.html. Máy chủ tự tạo schema trong maintenance.sqlite. Frontend lưu local trước khi gửi; revision cũ trả 409. Hợp nhất chọn bản ghi mới hơn theo thời điểm, không ghép từng trường. Xuất JSON trước khôi phục/hợp nhất.
+Chạy `Chay-BTNT.cmd` hoặc `node backend/erp_api.mjs`, rồi mở `http://127.0.0.1:5001/index.html` và đăng nhập. Máy chủ dùng `database/erp.sqlite`. Frontend lưu cache mã hóa trước khi gửi; revision cũ trả 409. Hợp nhất chọn bản ghi mới hơn theo thời điểm, không ghép từng trường. Xuất JSON trước khôi phục/hợp nhất.
 
 JSON này chỉ chứa Bảo dưỡng, không sao lưu toàn danh mục/pháp lý/nhiên liệu. Xem hướng dẫn vận hành trước khi chuyển máy.
 
 Bộ kiểm thử sau sửa: **24/24 đạt**, gồm ghi chỉ số qua FuelModule, bảo toàn metadata SQLite, phạm vi trạm và checksum backup. Chưa kiểm tra giao diện trên dữ liệu trình duyệt thật.
+
+
+## Đối chiếu hai nguồn và ODO
+
+IndexedDB là nguồn lưu chính. Khi còn bản maintenance v2 trong localStorage, đối chiếu với bản sao lưu lúc chuyển đổi để hợp nhất các thay đổi độc lập theo mã phiếu và từng trường. Sao lưu cả hai bản trước khi cập nhật, đọc kiểm chứng rồi mới bỏ bản localStorage đã đối chiếu. Nếu cùng trường có hai giá trị khác nhau, hiển thị bảng so sánh và cho chọn bản chuẩn; các phiếu riêng của cả hai nguồn vẫn được giữ. Có nút xuất hai bản để đối chiếu. Vẫn chặn ghi đồng thời từ tab cũ.
+
+ODO dùng cùng danh mục thiết bị: mốc thủ công chuẩn + km Tracking các ngày sau mốc. Nhập ODO mới thay mốc chuẩn kể cả số thấp hơn; ngày ghi thủ công không cộng thêm GPS cùng ngày. Bảo dưỡng và lốp dùng ODO hiện tại đã tính theo quy tắc này.

@@ -23,7 +23,7 @@ if (-not (Test-Path -LiteralPath $pythonExe)) {
 }
 & $pythonExe -c "import importlib.util,importlib.metadata,sys; sys.exit(0 if importlib.util.find_spec('playwright') and importlib.metadata.version('playwright')=='1.65.2' else 1)"
 if ($LASTEXITCODE -ne 0) {
-    & $pythonExe -m pip install --disable-pip-version-check -r (Join-Path $projectDir 'tracking_requirements.txt')
+    & $pythonExe -m pip install --disable-pip-version-check -r (Join-Path $projectDir 'backend/tracking_requirements.txt')
     if ($LASTEXITCODE -ne 0) { throw 'Chua cai duoc Playwright tu PyPI. Kiem tra Internet.' }
 }
 if ($UseSavedAccount) {
@@ -37,7 +37,7 @@ if ($UseSavedAccount) {
     Remove-Variable password,credential
 }
 Write-Host 'Dang kiem tra dang nhap va lay bao cao ngay hom truoc...'
-& $pythonExe (Join-Path $projectDir 'tracking_worker.py')
+& $pythonExe (Join-Path $projectDir 'backend/tracking_worker.py')
 if ($LASTEXITCODE -ne 0) { throw 'Chua tao lich. Kiem tra .tracking-private/status.json va thu lai.' }
 $runner = Join-Path $projectDir 'run_tracking.ps1'
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' + $runner + '"') -WorkingDirectory $projectDir

@@ -1,0 +1,141 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng Nhập BETON</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="vendor/tailwind.css"><link rel="stylesheet" href="login.css"><script defer src="vendor/lucide.min.js"></script><script defer src="login.js"></script></head><body>  <div id="screen-login" class="fixed inset-0 z-50 flex flex-col lg:flex-row bg-slate-950">
+    
+    <!-- LEFT PANEL: THƯƠNG HIỆU & HÌNH ẢNH TRẠM BÊ TÔNG NGUYÊN THỊNH -->
+    <div class="hidden lg:flex lg:w-7/12 relative bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/40 flex-col justify-between p-12 text-white border-r border-slate-800 overflow-hidden">
+      <!-- Glow hiệu ứng đỏ & vàng theo Logo -->
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-10 right-10 w-80 h-80 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Header Logo Nguyên Thịnh -->
+      <div class="relative z-10">
+        <div class="flex items-center gap-4">
+          <div class="p-2.5 rounded-2xl bg-white shadow-2xl border border-red-500/20 flex items-center justify-center">
+            <img src="logo.png" alt="Logo CTCP ĐT&XD NGUYÊN THỊNH" class="h-12 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-xl font-black tracking-wide uppercase text-white">CTCP ĐT&XD NGUYÊN THỊNH</h1>
+            <p class="text-xs font-bold text-nt-yellow tracking-widest uppercase">NGUYEN THINH INVESTMENT & CONSTRUCTION JSC</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Feature Highlights -->
+      <div class="relative z-10 my-auto space-y-6 max-w-lg">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-nt-yellow border border-red-600/40 text-xs font-bold shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-nt-yellow animate-ping"></span>
+          <span>BETON ERP INTRANET v2.6 - HỆ THỐNG TRẠM BÊ TÔNG THƯƠNG PHẨM</span>
+        </div>
+
+        <h2 class="text-3xl lg:text-4xl font-black leading-tight text-white tracking-tight">
+          Hệ Thống Quản Trị & Điều Hành Trạm Bê Tông Nguyên Thịnh
+        </h2>
+
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Nền tảng Intranet Odoo chuyên biệt hóa cho hoạt động sản xuất - cung ứng bê tông: Quản lý báo giá, đơn hàng, tự động đồng bộ cân trạm SCADA/PLC, điều độ xe bồn thời gian thực và ký nhận điện tử e-POD tại công trường.
+        </p>
+
+        <!-- Stats Bar với điểm nhấn màu đỏ & vàng -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+          <div>
+            <span class="text-3xl font-black text-white">09</span>
+            <p class="text-xs text-slate-400 mt-0.5">Trạm Trộn Bê Tông</p>
+          </div>
+          <div>
+            <span class="text-3xl font-black text-nt-yellow">103</span>
+            <p class="text-xs text-slate-400 mt-0.5">Xe Máy & Thiết Bị</p>
+          </div>
+          <div>
+            <span class="text-3xl font-black text-red-500">100%</span>
+            <p class="text-xs text-slate-400 mt-0.5">Số Hóa Thời Gian Thực</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-4">
+        <span>© 2026 Bản quyền thuộc CTCP ĐT&XD NGUYÊN THỊNH</span>
+        <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          Bảo mật mạng nội bộ Intranet
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: FORM ĐĂNG NHẬP TINH GỌN (CHỈ TÀI KHOẢN VÀ MẬT KHẨU) -->
+    <div class="w-full lg:w-5/12 flex items-center justify-center p-6 sm:p-12 bg-slate-900 overflow-y-auto">
+      <div class="w-full max-w-md space-y-7">
+        
+        <!-- Logo & Header Form -->
+        <div class="flex flex-col items-start gap-4">
+          <div class="p-2.5 rounded-2xl bg-white shadow-xl border border-red-500/20 inline-flex items-center justify-center">
+            <img src="logo.png" alt="Logo Nguyên Thịnh" class="h-11 w-auto object-contain">
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-2xl font-black text-white tracking-tight">Đăng Nhập BETON</h3>
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-500/20 text-red-400 border border-red-500/30">INTRANET</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Đăng nhập tài khoản cán bộ công nhân viên CTCP ĐT&XD Nguyên Thịnh</p>
+          </div>
+        </div>
+
+        <!-- Form fields: Chỉ giữ lại Tài khoản và Mật khẩu theo đúng chỉ đạo -->
+        <form id="login" class="space-y-5">
+          <!-- Tài Khoản / Email -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-2">
+              Tài Khoản Hoặc Email <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="text" id="login-username" name="username" required autocomplete="username" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition" placeholder="Nhập tên đăng nhập hoặc email...">
+            </div>
+          </div>
+
+          <!-- Mật Khẩu -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-xs font-semibold text-slate-300">
+                Mật Khẩu <span class="text-red-500">*</span>
+              </label>
+              <a href="javascript:void(0)" onclick="alert('Vui lòng liên hệ Phòng CNTT Nguyên Thịnh để được cấp lại mật khẩu.')" class="text-xs text-nt-yellow hover:underline">
+                Quên mật khẩu?
+              </a>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="password" id="login-password" name="password" autocomplete="current-password" required value="" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-10 py-3 text-sm text-white focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition" placeholder="Nhập mật khẩu...">
+              <button type="button" id="toggle-password" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-white">
+                <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ghi nhớ đăng nhập -->
+          <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="remember" checked class="rounded border-slate-700 bg-slate-950 text-red-600 focus:ring-0 accent-red-600">
+              <span>Duy trì đăng nhập</span>
+            </label>
+            <span class="text-[11px] text-slate-400 font-mono">BETON v2.6</span>
+          </div>
+
+          <!-- Nút Đăng Nhập phối màu đỏ & vàng Nguyên Thịnh -->
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-red-600/40 transition transform active:scale-98 flex items-center justify-center gap-2">
+            <span>ĐĂNG NHẬP VÀO HỆ THỐNG</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-nt-yellow"></i>
+          </button>
+        <p id="status" role="alert" class="text-sm text-red-400"></p><p id="setup" hidden class="text-sm text-yellow-300">Chạy Thiet-lap-Admin.cmd để tạo tài khoản Admin đầu tiên.</p></form>
+
+        <div class="pt-4 border-t border-slate-800 text-center">
+          <p class="text-xs text-slate-400">
+            Hỗ trợ kỹ thuật trạm 24/7: <strong class="text-white">0903.xxx.xxx (IT Nguyên Thịnh)</strong>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body></html>

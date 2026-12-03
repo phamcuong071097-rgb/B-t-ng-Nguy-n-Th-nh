@@ -1,9 +1,9 @@
 # Kỹ thuật và vận hành Thiết bị
 
-> Cập nhật sau sửa: không còn reset tự động khi render/khởi động; migration danh mục giữ bản sửa theo mã và sao lưu trước. SQLite giữ metadata ngoài collection. Admin hiện chưa có tài khoản xác thực máy chủ để kết nối; quyền trạm trên UI theo email được quản trị cấp, API cục bộ thêm Origin/Sec-Fetch-Site guard, chưa phải phân quyền backend.
+> Tài liệu ghi lại quá trình sửa phân hệ Thiết bị. Luồng chạy hiện tại có đăng nhập, kiểm tra quyền tại backend và dữ liệu dùng chung trong `database/erp.sqlite`; xem [README.md](../../README.md) ở thư mục gốc.
 
 
-Đối chiếu mã ngày 30/11/2026. Xem [review](REVIEW.md) trước khi thay dữ liệu vận hành. Các script mới thay một số handler giao diện cũ trong `demo.html`; không coi mọi hàm legacy trong HTML là luồng đang chạy.
+Đối chiếu mã ngày 30/11/2026. Xem [review](REVIEW.md) trước khi thay dữ liệu vận hành. Các đoạn mô tả `demo.html` phía dưới là lịch sử; trang chạy hiện tại là `frontend/index.html`.
 
 ## Nguồn và quan hệ dữ liệu
 
@@ -11,20 +11,14 @@
 
 ```mermaid
 flowchart LR
-  Seed[erp_data.js] --> ERP[ERP_DB]
-  Catalog[Danh mục trong demo.html] <--> ERP
-  Legal[LegalModule] --> LP[localStorage pháp lý]
-  Legal --> ERP
-  Fuel[FuelModule] --> FP[localStorage nhiên liệu]
-  Fuel --> ERP
-  ERP --> Maint[MaintenanceApp]
-  Maint --> MP[IndexedDB bảo dưỡng]
-  MP <--> API[maintenance_api.mjs]
-  FP <--> API
-  API <--> SQL[maintenance.sqlite]
+  UI[frontend/index.html] --> ERP[ERP_DB theo quyền và trạm]
+  UI <--> Cache[Cache mã hóa theo tài khoản]
+  UI <--> API[backend/erp_api.mjs]
+  API <--> SQL[database/erp.sqlite]
+  API <--> Auth[database/auth.sqlite]
 ```
 
-Mũi tên thể hiện luồng đọc/ghi, không bảo đảm mọi trường đều đồng bộ. SQLite giữ bảng tham chiếu thiết bị để có khóa ngoại, không giữ đầy đủ danh mục gốc hoặc hồ sơ pháp lý.
+SQLite giữ các bảng nghiệp vụ Thiết bị, Bảo dưỡng, Nhiên liệu và bảng `app_shared_state` cho danh mục cùng dữ liệu ERP dùng chung. Cache trình duyệt phục vụ thao tác và đối chiếu khi đồng bộ; không phải nguồn dữ liệu duy nhất.
 
 | Vùng | Nguồn chính | Khóa / nội dung |
 |---|---|---|
@@ -79,10 +73,10 @@ Kiểm thử adapter: `node --test maintenance_storage.test.cjs maintenance_repa
 Môi trường review: Node.js v24.22.3 có node:sqlite. Chạy tại thư mục dự án:
 
 ```powershell
-node maintenance_api.mjs
+node backend/erp_api.mjs
 ```
 
-Truy cập `http://127.0.0.1:5001/demo.html`. Máy chủ tự mở/tạo hai schema trong maintenance.sqlite. Có thể chạy riêng maintenance_migrate.mjs và fuel_migrate.mjs khi chuẩn bị môi trường. BTNT_MAINTENANCE_PORT đổi cổng; BTNT_MAINTENANCE_DB đổi đường dẫn DB. Frontend tự nhận API cùng origin tại cổng 5001; đổi cổng cần cấu hình URL tương ứng.
+Truy cập `http://127.0.0.1:5001/index.html` và đăng nhập. Máy chủ mở schema trong `database/erp.sqlite`; tài khoản nằm ở `database/auth.sqlite`. Có thể chạy riêng `backend/maintenance_migrate.mjs` và `backend/fuel_migrate.mjs` khi chuẩn bị môi trường. Các biến môi trường `BTNT_MAINTENANCE_PORT` và `BTNT_MAINTENANCE_DB` vẫn được hỗ trợ để tương thích cấu hình cũ.
 
 | Endpoint | Nội dung |
 |---|---|

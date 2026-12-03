@@ -1,0 +1,50 @@
+erDiagram
+    ERP_EQUIPMENT ||--o{ MOVEMENT_ASSIGNMENT : "asset_id"
+    ERP_EMPLOYEE ||--o{ VEHICLE_MOVEMENT : "driver_id / assistant_id"
+    ERP_EQUIPMENT ||--o{ VEHICLE_MOVEMENT : "asset_id"
+    MOVEMENT_RATE ||--o{ MOVEMENT_SNAPSHOT_PART : "rate_id"
+    MOVEMENT_ASSIGNMENT ||--o{ VEHICLE_MOVEMENT : "snapshot.assignmentId"
+    ORDER_TYPE_RULE ||--o{ VEHICLE_MOVEMENT : "type / group"
+    TRANSFER_JOURNEY ||--|{ VEHICLE_MOVEMENT : "2 legs"
+    VEHICLE_MOVEMENT ||--o{ MOVEMENT_SNAPSHOT_PART : "1 part; A+B 2 parts"
+    MOVEMENT_PAYROLL_PERIOD ||--o{ VEHICLE_MOVEMENT : "payrollPeriodId"
+    VEHICLE_MOVEMENT ||--o{ MOVEMENT_ADJUSTMENT : "movement_id"
+    VEHICLE_MOVEMENT ||--o{ MOVEMENT_AUDIT : "entity_id"
+    VEHICLE_MOVEMENT {
+        string id PK
+        string source_key UK
+        string asset_id
+        string driver_id
+        string station_id
+        string status
+        string period
+        int revision
+        json payload_json
+    }
+    MOVEMENT_RATE {
+        string id PK
+        string code
+        string group_id
+        date valid_from
+        date valid_to
+        json payload_json
+    }
+    MOVEMENT_ASSIGNMENT {
+        string id PK
+        string asset_id
+        date valid_from
+        date valid_to
+        json payload_json
+    }
+    MOVEMENT_PAYROLL_PERIOD {
+        string id PK
+        string period
+        string scope
+        json payload_json
+    }
+    MOVEMENT_ADJUSTMENT {
+        string id PK
+        string movement_id
+        string status
+        json payload_json
+    }

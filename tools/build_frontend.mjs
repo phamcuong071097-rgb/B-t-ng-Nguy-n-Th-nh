@@ -1,0 +1,12 @@
+import { build } from 'esbuild';
+import { copyFileSync,mkdirSync,writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { dirname,resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+mkdirSync(resolve(root,'frontend/vendor'),{recursive:true});
+copyFileSync(resolve(root,'node_modules/lucide/dist/umd/lucide.min.js'),resolve(root,'frontend/vendor/lucide.min.js'));
+await build({entryPoints:[resolve(root,'tools/cache_crypto.js')],bundle:true,format:'iife',globalName:'BTNTCrypto',minify:true,outfile:resolve(root,'frontend/vendor/cache-crypto.js')});
+writeFileSync(resolve(root,'frontend/vendor/input.css'),'@tailwind base;\n@tailwind components;\n@tailwind utilities;\n');
+const r=spawnSync(process.execPath,[resolve(root,'node_modules/tailwindcss/lib/cli.js'),'-c',resolve(root,'tailwind.config.cjs'),'-i',resolve(root,'frontend/vendor/input.css'),'-o',resolve(root,'frontend/vendor/tailwind.css'),'--minify'],{cwd:root,stdio:'inherit'});
+if(r.status!==0)process.exit(r.status||1);

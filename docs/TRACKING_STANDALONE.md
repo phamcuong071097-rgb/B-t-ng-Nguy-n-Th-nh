@@ -9,7 +9,7 @@ Chạy `Thiet-lap-Tracking.cmd` trong thư mục ứng dụng. Bộ thiết lậ
 
 Bộ thu thập chọn tất cả phương tiện, đặt Từ/Đến bằng ngày hôm trước, bỏ gộp ngày, đọc đủ các trang và cột Tổng Km(cả Km lỗi). Giữ số thập phân và đối chiếu tổng trước khi phát hành `tracking_inbox.json`/`tracking_inbox.js`. Không dùng file Excel làm tròn để thay số chính xác trên web. Báo cáo đổi bố cục, lỗi đăng nhập hoặc CAPTCHA sẽ ghi lỗi và dừng lượt đó.
 
-Ứng dụng Nhiên liệu nhận hộp dữ liệu khi mở bằng quyền Admin và mỗi 5 phút. Chỉ cập nhật thiết bị có biển số khớp và mốc hợp lệ ngày trước; các trường hợp khác chờ đối chiếu. Việc thu thập vẫn chạy khi ứng dụng BTNT đóng; chỉ số trong trình duyệt cập nhật khi mở ứng dụng lại. Không tự tạo mốc 0.
+Ứng dụng Nhiên liệu nhận hộp dữ liệu khi mở bằng quyền Admin và mỗi 5 phút. Tracking cộng ODO theo mốc thủ công chuẩn gần nhất. Nhập tay hoặc CSV đặt lại mốc chuẩn, kể cả số thấp hơn. Không cộng km Tracking cùng ngày chốt thủ công; các ngày sau tiếp tục cộng. Chưa có mốc thì dùng km hiện tại gần nhất hoặc 0. Báo cáo GPS lưu riêng để đối chiếu, không cộng trùng. Biển số không khớp vẫn cần đối chiếu. Khi ứng dụng đóng, việc thu thập vẫn chạy, ODO trình duyệt cập nhật lúc mở lại.
 
 ## Theo dõi và cập nhật tài khoản
 
@@ -19,6 +19,6 @@ Bộ thu thập chọn tất cả phương tiện, đặt Từ/Đến bằng ng�
 - Có thể chạy ngay bằng `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File run_tracking.ps1`.
 - Tác vụ Codex cũ đã được tạm dừng để chuyển sang cách chạy độc lập.
 
-Đã kiểm tra bộ đọc báo cáo, giữ số thập phân, chống trùng và phát hành hộp dữ liệu bằng báo cáo thật đã đối chiếu. Đăng nhập bằng tài khoản riêng và tạo tác vụ Windows chỉ được xác nhận sau khi người dùng nhập thông tin ở bước thiết lập.
+Đã kiểm tra bộ đọc báo cáo, giữ số thập phân, chống trùng và phát hành hộp dữ liệu bằng báo cáo thật đã đối chiếu. Đã xác nhận tài khoản đã lưu lấy đủ 101 dòng ngày 30/11/2026 và chạy thử Task Scheduler thành công ngày 01/12/2026.
 
 Bộ thiết lập, tác vụ hằng ngày và bộ đọc tài khoản dùng RemoteSigned trong riêng tiến trình PowerShell của chương trình để chạy các script cục bộ. Không thay đổi CurrentUser/LocalMachine. Nếu tổ chức áp dụng Group Policy chặn script, cần quản trị hệ thống cho phép; không ghi đè chính sách đó.

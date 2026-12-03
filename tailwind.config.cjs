@@ -1,0 +1,1 @@
+module.exports={content:['./frontend/*.html','./frontend/*.js'],theme:{extend:{fontFamily:{sans:['Arial','Helvetica','sans-serif'],mono:['Arial','Helvetica','sans-serif']},colors:{nt:{red:'#E52521',redDark:'#B91C1C',yellow:'#FFE500',gold:'#F59E0B',dark:'#0F172A',panel:'#1E293B',border:'#334155'}}}},plugins:[]};
