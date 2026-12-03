@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 function start(){
- const banner=document.createElement('div');banner.id='static-preview-banner';banner.setAttribute('role','status');banner.textContent='BẢN THỬ · Dữ liệu mẫu · Chỉnh sửa được lưu trên trình duyệt này';
+ const banner=document.createElement('div');banner.id='static-preview-banner';banner.setAttribute('role','status');banner.textContent='BẢN THỬ · Bản chụp dữ liệu hiện tại · Chỉnh sửa được lưu trên trình duyệt này';
  banner.style.cssText='background:#fef3c7;color:#78350f;padding:9px 12px;text-align:center;font:600 14px/1.5 Arial;flex:none;z-index:100';
  const main=document.getElementById('screen-main');main?.classList.remove('h-screen');if(main)main.style.minHeight='0';document.body.prepend(banner);
  window.adminHasPermission=(module,action)=>window.__BTNT_SESSION.permissions[module]?.[action]===true;

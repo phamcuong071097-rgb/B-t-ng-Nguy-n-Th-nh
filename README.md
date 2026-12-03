@@ -1,3 +1,3 @@
-# BTNT — bản thử chỉnh sửa dữ liệu mẫu
+# BTNT — bản chụp dữ liệu nghiệp vụ
 
-Được tạo từ frontend/index.html bằng tools/build_static_preview.mjs. Dữ liệu mẫu và thay đổi được lưu riêng trên trình duyệt của từng người. Không có backend, tài khoản, database hoặc backup. Các thao tác cần API máy chủ sẽ báo không khả dụng.
+Được tạo từ frontend/index.html và database/erp.sqlite tại thời điểm xuất bản. Dữ liệu nghiệp vụ trong gói là công khai. Chỉnh sửa chỉ lưu trong trình duyệt của từng người; không đồng bộ về SQLite. Dữ liệu xác thực trong auth.sqlite không nằm trong gói.
