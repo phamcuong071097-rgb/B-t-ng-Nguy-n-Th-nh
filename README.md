@@ -1,3 +1,3 @@
-# BTNT — bản xem giao diện
+# BTNT — bản thử chỉnh sửa dữ liệu mẫu
 
-Được tạo từ frontend/index.html bằng tools/build_static_preview.mjs. Chỉ dùng dữ liệu mẫu; không có backend, tài khoản, database hoặc backup. Mọi API ghi đều bị chặn. Thay đổi minh họa chỉ ở bộ nhớ, mất khi tải lại.
+Được tạo từ frontend/index.html bằng tools/build_static_preview.mjs. Dữ liệu mẫu và thay đổi được lưu riêng trên trình duyệt của từng người. Không có backend, tài khoản, database hoặc backup. Các thao tác cần API máy chủ sẽ báo không khả dụng.
